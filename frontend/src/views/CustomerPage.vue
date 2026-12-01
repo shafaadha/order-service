@@ -189,12 +189,12 @@ onMounted(() => {
 
         <!-- SUCCESS MESSAGE -->
         <div v-if="successMessage">
-            <Alert :type="success" :title="success" :message="successMessage" />
+            <Alert type="Success" :title="success" :message="successMessage" @close="successMessage = ''" />
         </div>
 
         <!-- ERROR MESSAGE -->
         <div v-if="errorMessage && !showModal" class="p-3 rounded-lg bg-red-50 text-red-600 text-sm">
-            <Alert :type="error" :title="error" :message="errorMessage" />
+            <Alert type="Error" :title="error" :message="errorMessage" @close="errorMessage = ''" />
         </div>
 
         <!-- CUSTOMER TABLE -->
@@ -347,7 +347,7 @@ onMounted(() => {
 
                     <!-- ERROR MESSAGE -->
                     <div v-if="errorMessage" class="p-3 rounded-lg bg-red-50 text-red-600 text-sm">
-                        <Alert :type="error" :title="error" :message="errorMessage" />
+                        <Alert type="Error" :title="error" :message="errorMessage" />
                     </div>
 
                     <!-- BUTTONS -->
