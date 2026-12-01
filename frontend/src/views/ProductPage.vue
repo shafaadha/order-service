@@ -6,6 +6,9 @@ import {
     updateProduct,
 } from "../services/product";
 import Alert from "../components/common/Alert.vue";
+import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
+import { formatCurrency } from "../utils/format.js";
 
 const products = ref([]);
 const loading = ref(false);
@@ -177,14 +180,6 @@ const lastPage = computed(() =>
     Math.ceil(pagination.value.total / pagination.value.per_page)
 );
 
-function formatPrice(price) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0,
-    }).format(price);
-}
-
 onMounted(() => {
     loadProducts();
 });
@@ -206,13 +201,17 @@ onMounted(() => {
 
             <button @click="openCreateModal"
                 class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium">
-                + Add Product
+                <div class="flex flex-row items-center">
+                    <FontAwesomeIcon :icon="faPlus" />
+                    <p class=""> Add Product</p>
+                </div>
+
             </button>
         </div>
 
         <!-- SUCCESS MESSAGE -->
         <div v-if="successMessage">
-            <Alert :type="success" :title="success" :message="successMessage" />
+            <Alert :type="Success" title="Success" :message="successMessage" @close="successMessage = ''" />
         </div>
 
         <!-- PRODUCT TABLE -->
@@ -267,13 +266,13 @@ onMounted(() => {
                             </td>
 
                             <td class="px-5 py-4 text-gray-700">
-                                {{ formatPrice(product.price) }}
+                                {{ formatCurrency(product.price) }}
                             </td>
 
                             <td class="px-5 py-4">
                                 <span :class="product.stock > 0
-                                    ? 'bg-green-50 text-green-700'
-                                    : 'bg-red-50 text-red-600'" class="px-2.5 py-1 rounded-full text-xs font-medium">
+                                    ? 'text-green-700'
+                                    : 'text-red-600'" class="px-2.5 py-1 rounded-full text-xs font-medium">
                                     {{ product.stock }}
                                 </span>
                             </td>

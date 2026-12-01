@@ -5,7 +5,7 @@ import { login } from "../services/auth.js";
 import Alert from "../components/common/Alert.vue";
 import Button from "../components/common/Button.vue";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
+import { faBox, faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 
 const router = useRouter();
 const route = useRoute();
@@ -28,7 +28,7 @@ const handleLogin = async () => {
 
         const redirect = route.query.redirect;
 
-        router.push("/");
+        router.push("/dashboard");
     } catch (err) {
         console.error(err);
 
@@ -42,15 +42,21 @@ const handleLogin = async () => {
 </script>
 
 <template>
-    <div class="min-h-screen w-full bg-white flex items-center justify-center">
+    <div class="min-h-screen w-full bg-white flex items-center justify-center p-6">
         <!-- Container Form -->
         <div class="w-full max-w-md bg-white shadow-lg rounded-2xl border border-gray-300 p-8">
+            <div class="flex items-center justify-center h-full mb-6">
+                <div class="flex bg-blue-500 h-10 w-10 rounded-lg items-center justify-center">
+                    <FontAwesomeIcon :icon="faBox" class="text-white" />
+                </div>
+            </div>
             <h1 class="text-2xl font-bold text-center mb-6 text-gray-700">
                 Login
             </h1>
 
             <div>
-                <Alert v-if="errorMessage" type="error" title="Login Error" :message="errorMessage" />
+                <Alert v-if="errorMessage" type="Error" title="Login Error" :message="errorMessage"
+                    @close="errorMessage = ''" />
             </div>
 
             <form @submit.prevent="handleLogin" class="space-y-4">
